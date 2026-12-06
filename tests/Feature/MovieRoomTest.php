@@ -37,6 +37,18 @@ class MovieRoomTest extends TestCase
         $response->assertRedirect(route('rooms.show', $room));
     }
 
+    public function test_room_creation_rejects_non_video_urls(): void
+    {
+        $host = User::factory()->create();
+
+        $this->actingAs($host)
+            ->post(route('rooms.store'), [
+                'name' => 'Invalid Room',
+                'video_url' => 'https://example.com/watch?v=123',
+            ])
+            ->assertSessionHasErrors('video_url');
+    }
+
     public function test_guest_can_join_room_with_display_name(): void
     {
         Event::fake([MessageSent::class]);
