@@ -3,12 +3,17 @@
 namespace App\Models;
 
 use App\Enums\MessageType;
+use Carbon\CarbonInterface;
 use Database\Factories\ChatMessageFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property MessageType $type
+ * @property CarbonInterface|null $created_at
+ */
 class ChatMessage extends Model
 {
     /** @use HasFactory<ChatMessageFactory> */
