@@ -3,6 +3,7 @@
 namespace App\Actions\Rooms;
 
 use App\Enums\MessageType;
+use App\Events\MessageSent;
 use App\Models\ChatMessage;
 use App\Models\Participant;
 use App\Models\Room;
@@ -27,12 +28,14 @@ class JoinRoomAction
             ],
         );
 
-        ChatMessage::create([
+        $message = ChatMessage::create([
             'room_id' => $room->id,
             'participant_id' => null,
             'type' => MessageType::System,
             'body' => "{$displayName} joined the room.",
         ]);
+
+        MessageSent::dispatch($room->slug, $message);
 
         return $participant;
     }

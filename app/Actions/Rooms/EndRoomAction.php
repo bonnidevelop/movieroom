@@ -3,6 +3,7 @@
 namespace App\Actions\Rooms;
 
 use App\Enums\RoomStatus;
+use App\Events\SessionEnded;
 use App\Models\Room;
 
 class EndRoomAction
@@ -13,6 +14,8 @@ class EndRoomAction
             'status' => RoomStatus::Ended,
             'ended_at' => now(),
         ]);
+
+        SessionEnded::dispatch($room);
 
         return $room;
     }
