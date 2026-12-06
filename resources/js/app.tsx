@@ -4,6 +4,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
+import MovieRoomLayout from '@/layouts/movie-room-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 import { configureEcho } from '@laravel/echo-react';
 
@@ -18,11 +19,13 @@ void createInertiaApp({
     layout: (name) => {
         switch (true) {
             case name === 'welcome':
+            case name === 'dashboard':
+            case name.startsWith('rooms/'):
                 return null;
             case name.startsWith('auth/'):
                 return AuthLayout;
             case name.startsWith('settings/'):
-                return [AppLayout, SettingsLayout];
+                return [MovieRoomLayout, SettingsLayout];
             default:
                 return AppLayout;
         }
@@ -43,3 +46,4 @@ void createInertiaApp({
 
 // This will set light / dark mode on load...
 initializeTheme();
+document.documentElement.classList.remove('dark');
